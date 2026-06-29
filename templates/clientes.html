@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Clientes</title> 
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="caixa_importar">
+            <div class="topo_nav">
+                <h1>Importar Clientes do Excel</h1>
+                <div class="nav_links">
+                    <a href="{{ url_for('historico') }}">Histórico</a>
+                    <a href="{{ url_for('logout') }}" class="btn_logout">Sair ({{ session.usuario_email }})</a>
+                </div>
+            </div>
+            <form method="post" enctype="multipart/form-data">
+                <input type="file" name="arquivo" accept=".xlsx">
+                <br><br>
+                <button type="submit">Adicionar Planilha</button>
+            </form>
+            {% if tabelas %}
+            <form method="post" style="margin-top: 12px;">
+                <button type="submit" name="limpar" value="1" class="btn_limpar">Limpar Tudo</button>
+            </form>
+            {% endif %}
+        </div>
+
+        {% if tabelas %}
+
+        {% for tabela in tabelas %}
+        <div class="caixa_resultado">
+            <h2>{{ tabela.nome }} <span class="badge_soma">{{ tabela.soma_formatada }}</span></h2>
+            <div class="tabela_scroll">
+                <table class="tabela_excel">
+                    {% for linha in tabela.dados %}
+                    {% if loop.first %}
+                    <tr>
+                        <td></td>
+                        {% for valor in linha %}
+                        <td>{{ valor }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td><input type="checkbox" class="linha-check" data-valor="{{ tabela.dados[loop.index0][4] | string | replace('R$ ', '') | replace('.', '') | replace(',', '.') }}" checked></td>
+                        {% for valor in linha %}
+                        <td>{{ valor }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="caixa_clientes">
+            <div class="bloco_total">
+                <p class="linha_total">Valor Total: <span class="valor" id="valor-total">{{ soma_valor_total }}</span></p>
+            </div>
+            <div class="bloco_target">
+                <label for="target">TARGET</label>
+                <input type="number" id="target" step="0.01" placeholder="Digite o multiplicador (ex: 1.5)">
+            </div>
+            <div class="bloco_resultado">
+                <p class="linha_target">Valor TARGET: <span id="valor-target">R$ 0,00</span></p>
+            </div>
+            <div class="bloco_salvar">
+                <button class="btn_salvar" onclick="salvarSessao()">💾 Salvar Sessão</button>
+                <span id="msg_salvar"></span>
+            </div>
+        </div>
+
+        <script>
+            const campoTarget = document.getElementById("target");
+            const labelValorTarget = document.getElementById("valor-target");
+            const labelValorTotal = document.getElementById("valor-total");
+
+            function formatarMoedaBR(valor) {
+                return valor.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+            }
+
+            function calcularTotal() {
+                let total = 0;
+                document.querySelectorAll(".linha-check").forEach(function(cb) {
+                    if (cb.checked) total += Number(cb.dataset.valor) || 0;
+                });
+                labelValorTotal.textContent = formatarMoedaBR(total);
+                const multiplicador = Number(campoTarget.value.replace(",", ".")) || 0;
+                labelValorTarget.textContent = formatarMoedaBR(total * multiplicador);
+            }
+
+            document.querySelectorAll(".linha-check").forEach(function(cb) {
+                cb.addEventListener("change", calcularTotal);
+            });
+
+            campoTarget.addEventListener("input", calcularTotal);
+
+            // ── Salvar sessão ──
+            function salvarSessao() {
+                const tabelas = [];
+                document.querySelectorAll(".caixa_resultado").forEach(function(caixa) {
+                    const nome = caixa.querySelector("h2").childNodes[0].textContent.trim();
+                    const soma_formatada = caixa.querySelector(".badge_soma").textContent.trim();
+                    const linhas = [];
+                    const valores = [];
+                    const linhas_ticadas = [];
+
+                    caixa.querySelectorAll("tr").forEach(function(tr, idx) {
+                        const cb = tr.querySelector(".linha-check");
+                        const colunas = Array.from(tr.querySelectorAll("td")).slice(1).map(td => td.textContent.trim());
+                        if (idx === 0) return; // pula cabeçalho
+                        linhas.push(colunas);
+                        valores.push(cb ? Number(cb.dataset.valor) : 0);
+                        linhas_ticadas.push(cb ? cb.checked : false);
+                    });
+
+                    tabelas.push({ nome, soma_formatada, dados: linhas, valores, linhas_ticadas });
+                });
+
+                const agora = new Date();
+                const data = agora.toLocaleString("pt-BR");
+                const multiplicador = Number(campoTarget.value.replace(",", ".")) || 0;
+                const valor_total = labelValorTotal.textContent;
+                const valor_target = labelValorTarget.textContent;
+
+                fetch("/salvar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ data, valor_total, multiplicador, valor_target, tabelas })
+                })
+                .then(r => r.json())
+                .then(function(res) {
+                    const msg = document.getElementById("msg_salvar");
+                    if (res.ok) {
+                        msg.textContent = "✅ Salvo com sucesso!";
+                        msg.style.color = "#059669";
+                    } else {
+                        msg.textContent = "❌ Erro ao salvar.";
+                        msg.style.color = "#dc2626";
+                    }
+                });
+            }
+        </script>
+        {% endif %}
+    </body>
+</html>

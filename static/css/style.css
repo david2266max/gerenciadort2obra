@@ -1,0 +1,396 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #b0b8c5;
+    margin: 0;
+    padding: 0;
+    color: #1f2937;
+    overflow-x: hidden;
+}
+
+/* ── Caixas ── */
+.caixa_importar,
+.caixa_resultado,
+.caixa_clientes {
+    width: 1100px;
+    max-width: calc(100% - 48px);
+    margin: 20px auto;
+    padding: 28px 32px;
+    background-color: #adc4ee;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+}
+
+.caixa_resultado {
+    overflow: hidden;
+}
+
+/* ── Cabeçalho da caixa de importar ── */
+.caixa_importar h1 {
+    margin: 0 0 20px 0;
+    font-size: 22px;
+    color: #2563eb;
+    border-left: 5px solid #2563eb;
+    padding-left: 12px;
+}
+
+.caixa_importar input[type="file"] {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.caixa_importar button {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.caixa_importar button:hover {
+    background-color: #1d4ed8;
+}
+
+/* ── Tabela ── */
+.caixa_resultado h2 {
+    margin: 0 0 18px 0;
+    font-size: 20px;
+    color: #2563eb;
+    border-left: 5px solid #2563eb;
+    padding-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge_soma {
+    font-size: 13px;
+    font-weight: 600;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.btn_limpar {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn_limpar:hover {
+    background-color: #b91c1c;
+}
+
+.tabela_scroll {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    width: 100%;
+}
+
+.tabela_excel {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 100%;
+}
+
+.tabela_excel tr:first-child td {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 13px 16px;
+    border: none;
+}
+
+.tabela_excel tr:first-child td:first-child {
+    border-top-left-radius: 9px;
+}
+
+.tabela_excel tr:first-child td:last-child {
+    border-top-right-radius: 9px;
+}
+
+.tabela_excel tr:last-child td:first-child {
+    border-bottom-left-radius: 9px;
+}
+
+.tabela_excel tr:last-child td:last-child {
+    border-bottom-right-radius: 9px;
+}
+
+.tabela_excel tr:not(:first-child):nth-child(even) td {
+    background-color: #f0f5ff;
+}
+
+.tabela_excel tr:not(:first-child):hover td {
+    background-color: #dbeafe;
+}
+
+.tabela_excel td {
+    border: 1px solid #e5e7eb;
+    padding: 11px 16px;
+    white-space: nowrap;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+.tabela_excel td:first-child {
+    text-align: center;
+    width: 40px;
+    padding: 8px;
+}
+
+.linha-check {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+/* ── Caixa de valores ── */
+.caixa_clientes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.bloco_total {
+    flex: 1;
+    min-width: 200px;
+}
+
+.linha_total {
+    margin: 0;
+    font-size: 18px;
+    color: #1f2937;
+    background-color: #f0f5ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: block;
+}
+
+.linha_total .valor {
+    color: #059669 !important;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.bloco_target {
+    flex: 1;
+    min-width: 200px;
+}
+
+.bloco_target label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.bloco_target input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #f0f5ff;
+    box-sizing: border-box;
+}
+
+.bloco_target input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.bloco_resultado {
+    flex: 1;
+    min-width: 200px;
+}
+
+.linha_target {
+    margin: 0;
+    font-size: 18px;
+    color: #1f2937;
+    background-color: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: inline-block;
+}
+
+.linha_target span {
+    color: #059669;
+    font-weight: 700;
+}
+
+/* ── Index ── */
+.caixa {
+    width: 1100px;
+    max-width: calc(100% - 48px);
+    margin: 20px auto;
+    padding: 28px 32px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+}
+
+/* ── Login ── */
+.caixa_login {
+    width: 420px;
+    max-width: calc(100% - 48px);
+    margin: 80px auto;
+    padding: 40px 36px;
+    background-color: #adc4ee;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+}
+
+.caixa_login h1 {
+    margin: 0 0 28px 0;
+    font-size: 22px;
+    color: #2563eb;
+    border-left: 5px solid #2563eb;
+    padding-left: 12px;
+}
+
+.campo_form {
+    margin-bottom: 18px;
+}
+
+.campo_form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.campo_form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #f0f5ff;
+    box-sizing: border-box;
+}
+
+.campo_form input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.btn_login {
+    width: 100%;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn_login:hover {
+    background-color: #1d4ed8;
+}
+
+.erro_login {
+    background-color: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* ── Nav topo ── */
+.topo_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.topo_nav h1 {
+    margin: 0;
+}
+
+.nav_links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav_links a {
+    font-size: 14px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav_links a:hover {
+    text-decoration: underline;
+}
+
+.btn_logout {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #374151 !important;
+}
+
+/* ── Botão salvar ── */
+.bloco_salvar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.btn_salvar {
+    background-color: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn_salvar:hover {
+    background-color: #047857;
+}
+
+/* ── Botão ver histórico ── */
+.btn_ver {
+    background-color: #2563eb;
+    color: #ffffff !important;
+    padding: 5px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn_ver:hover {
+    background-color: #1d4ed8;
+}

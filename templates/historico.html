@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Histórico</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="caixa_importar">
+            <div class="topo_nav">
+                <h1>Histórico de Sessões</h1>
+                <div class="nav_links">
+                    <a href="{{ url_for('clientes') }}">← Voltar</a>
+                    <a href="{{ url_for('logout') }}" class="btn_logout">Sair</a>
+                </div>
+            </div>
+        </div>
+
+        {% if registros %}
+        <div class="caixa_resultado">
+            <table class="tabela_excel">
+                <tr>
+                    <td>Data</td>
+                    <td>Valor Total</td>
+                    <td>Multiplicador</td>
+                    <td>Valor TARGET</td>
+                    <td>Ação</td>
+                </tr>
+                {% for r in registros %}
+                <tr>
+                    <td>{{ r.data }}</td>
+                    <td>{{ r.valor_total }}</td>
+                    <td>{{ r.multiplicador }}</td>
+                    <td>{{ r.valor_target }}</td>
+                    <td><a href="{{ url_for('ver_registro', registro_id=r.id) }}" class="btn_ver">Ver</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% else %}
+        <div class="caixa_resultado">
+            <p>Nenhuma sessão salva ainda.</p>
+        </div>
+        {% endif %}
+    </body>
+</html>

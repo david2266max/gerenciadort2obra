@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="caixa_login">
+            <h1>Entrar no Sistema</h1>
+            {% if erro %}
+            <p class="erro_login">{{ erro }}</p>
+            {% endif %}
+            <form method="post">
+                <div class="campo_form">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="campo_form">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="btn_login">Entrar</button>
+            </form>
+        </div>
+    </body>
+</html>
